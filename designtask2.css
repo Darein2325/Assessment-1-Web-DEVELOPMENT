@@ -1,0 +1,571 @@
+/* Import Google Fonts: Lato (body text) and Teko (headings/buttons) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Teko:wght@300;400;500;600;700&display=swap');
+
+/* Body: Main container with subtle gradient background */
+body {
+    background: linear-gradient(120deg, #070410 20%, #231651 100%);
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #070410;
+}
+
+/* ==================== Typography ==================== */
+
+/* All movie titles and section headers */
+h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 3em;
+    margin: 0;
+    color: #070410;
+}
+
+/* Movie Descriptions */
+p {
+    margin: 0 0 16px 0;
+    font-size: 1.5em;
+    line-height: 1.4;
+    color: #070410;
+}
+
+/* ==================================================================================
+   NAVIGATION BAR
+   ================================================================================== */
+
+.navbar {
+    background: linear-gradient(135deg, #000000 0%);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #FFFFFF;
+    box-shadow: 0 10px 20px rgba(7, 4, 16, 0.3);
+}
+
+/* Brand Logo */
+.navbar h1 {
+    font-size: 3em;
+    color: #EEF36A;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation Links Container */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 48px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual Navigation Links: Hover effect with color change */
+.nav-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Link Hover State: Yellow background with lift effect*/
+.nav-links a:hover {
+    color: #070410;
+    background-color: #EEF36A;
+    transform: translateY(-2px);
+}
+
+/* Sign In Button */
+.navbar button {
+    background: linear-gradient(135deg, #231651 0%, #EEF36A 100%);
+    color: #070410;
+    border: 2px solid #4DCCBD;
+    padding: 16px 24px;
+    font-size: 2em;
+    cursor: pointer;
+    border-radius: 12px;
+    font-family: 'Teko', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(77, 204, 189, 0.3);
+}
+
+/* Button Hover State */
+.navbar button:hover {
+    background: linear-gradient(135deg, #EEF36A 0%, #231651 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(77, 204, 189, 0.4);
+    color: #EEF36A;
+}
+
+/* ==================================================================================
+   MAIN CONTENT LAYOUT
+   ================================================================================== */
+
+.main_content {
+    max-width: 900px;
+    margin: auto;
+    padding: 48px 0;
+    display: grid;
+    grid-template-areas:
+        "hero hero"
+        "card1 card2"
+        "showcase1 showcase1"
+        "showcase2 showcase2"
+        "showcase3 showcase3";
+    gap: 48px;
+}
+
+
+/* ==================================================================================
+   Main Content (Featured Movie)
+   ================================================================================== */
+
+.featured {
+    grid-area: hero;
+    border: 3px solid #231651;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #f8f9fa 100%);
+    box-shadow: 0 15px 30px rgba(200, 204, 77, 0.671);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.featured:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(238, 243, 106, 0.3);
+    border-color: #4DCCBD;
+}
+
+/* Featured Image */
+.featured img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #4DCCBD;
+}
+
+/* Featured Content Container */
+.details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px;
+    gap: 20px;
+}
+
+/* Movie Information Section */
+.movie_info {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Movie Title Styling */
+.movie_info h1 {
+    color: #231651;
+    margin-bottom: 10px;
+}
+
+/* Movie Description Text */
+.movie_info p {
+    color: #070410;
+}
+
+/* Call-to-Action Button Container */
+.cta_button {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==================================================================================
+   MOVIE CONTENT
+   ================================================================================== */
+
+.movie_content{
+    border: 3px solid #231651;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #f8f9fa 100%);
+    box-shadow: 0 10px 25px rgba(238, 243, 106, 0.2);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Movie Content Flex Container */
+.movie_content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Hover Effect */
+.movie_content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(238, 243, 106, 0.3);
+    border-color: #4DCCBD;
+}
+
+
+/* Grid Positioning: First card in left column */
+.movie_content:nth-child(2) {
+    grid-area: card1;
+}
+
+/* Grid Positioning: Second card in right column */
+.movie_content:nth-child(3) {
+    grid-area: card2;
+}
+
+/* Card Content Wrapper: Contains image and text */
+.content {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #FFFFFF 0%, #f8f9fa 100%);
+}
+
+/* Allow the content area to grow so the action button can be pushed to the bottom */
+.content {
+    flex: 1 1 auto;
+}
+
+/* Content Poster Images */
+.content img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #EEF36A;
+}
+
+/* ContentTitle Styling */
+.content h1 {
+    color: #231651;
+    margin-bottom: 10px;
+}
+
+/* Content Text Container */
+.content_text {
+    margin: 20px;
+    padding: 0;
+}
+
+/*
+   Treat them the same so buttons align consistently across cards. */
+.content_text {
+    margin: 20px;
+    padding: 0;
+}
+
+/* Content Description Text */
+.content_text p {
+    color: #070410;
+}
+
+/* Ensure both content_text and card_text behave as column flex containers so
+   the .action_btn can be pushed to the bottom with margin-top:auto. */
+.content > .content_text,
+.content > .content_text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+/* Button Container: Spacing from text above */
+.action_btn {
+    margin-top: 20px;
+}
+
+/* Ensure the button container stays at the bottom of the card */
+.action_btn {
+    margin-top: auto;
+}
+
+/* ==================================================================================
+   AVAILBLE FILMS 
+   ================================================================================== */
+
+.films {
+    border: 3px solid #231651;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #f8f9fa 100%);
+    box-shadow: 0 10px 25px rgba(35, 22, 81, 0.2);
+    display: flex;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.films:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(35, 22, 81, 0.3);
+    border-color: #4DCCBD;
+}
+
+/* Grid Positioning (Hidden Figures) */
+.films:nth-child(4) {
+    grid-area: showcase1;
+}
+
+/* Grid Positioning (Palm Springs) */
+.films:nth-child(5) {
+    grid-area: showcase2;
+}
+
+/* Grid Positioning (Barbie) */
+.films:nth-child(6) {
+    grid-area: showcase3;
+}
+
+/* Showcase Image */
+.films img {
+    width: 50%;
+    height: auto;
+    border-right: 2px solid #231651;
+}
+
+/* Showcase Content Container */
+.film_details {
+    width: 50%;
+    display: flex;
+    background: linear-gradient(135deg, #f8f9fa 0%, #FFFFFF 100%);
+}
+
+/* Film Description Section */
+.film_description {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    height: auto;
+}
+
+/* Showcase Title Styling */
+.film_description h1 {
+    color: #231651;
+    margin-bottom: 10px;
+}
+
+/* Showcase Description Text */
+.film_description p {
+    color: #070410;
+}
+
+/* ==================================================================================
+   BUTTONS STYLES
+   ================================================================================== */
+
+.cta_button button,
+.action_btn button,
+.film_description button {
+    background: linear-gradient(135deg, #EEF36A 0%, #231651 100%);
+    color: #000000;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-size: 2em;
+    font-family: 'Teko', sans-serif;
+    font-weight: 600;
+    width: 100%;
+    margin-top: auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(35, 22, 81, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Button Hover State: Bright gradient with lift effect */
+.cta_button button:hover,
+.action_btn button:hover,
+.film_description button:hover {
+    background: linear-gradient(135deg, #231651 0%, #EEF36A 100%);
+    color: #EEF36A;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(77, 204, 189, 0.4);
+}
+
+/* ==================================================================================
+   TABLET RESPONSIVE STYLES (710px - 1000px)
+   ================================================================================== */
+
+@media screen and (min-width: 710px) and (max-width: 1000px) {
+    
+    /* ==================== Navigation - Tablet ==================== */
+    
+    .navbar {
+        padding: 32px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    
+    /* ==================== Grid Layout - Tablet ==================== */
+    
+    .main_content {
+        grid-template-areas:
+            "hero card1"
+            "card2 showcase1"
+            "showcase2 showcase3";
+        gap: 32px;
+        margin: 0 32px;
+        padding: 32px 0;
+    }
+
+    h1 {
+        line-height: 50px;
+    }
+
+    
+    /* ==================== Fatured Movie - Tablet ==================== */
+
+ 
+    .featured {
+  flex-direction: column;
+}
+
+.details {
+  flex-direction: column;
+}
+
+.movie_info,
+.cta_button {
+  width: 100%;
+}
+
+    
+    /* ==================== Movie Content - Tablet ==================== */
+    
+    /* Stack card content vertically */
+    .movie_content {
+        flex-direction: column;
+    }
+
+    /* Increase top margin for card buttons to push them down */
+    .content_text button {
+        margin-top: 50px;
+    }
+
+    /* Let the flex layout place the action button at the card bottom */
+    .action_btn {
+        margin-top: auto;
+    }
+
+    
+    /* ==================== Films - Tablet ==================== */
+    
+    /* Stack films content vertically (image above text) */
+    .films {
+        flex-direction: column;
+    }
+
+    /* Full width films images */
+    .films img {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #231651;
+    }
+
+    /* Full width films*/
+    .film_details {
+        width: 100%;
+    }
+
+    /* Adjust button spacing for second movie */
+    .films:nth-child(5) .film_description button {
+        margin-top: 25px;
+    }
+}
+
+/* ==================================================================================
+   MOBILE RESPONSIVE STYLES (300px - 700px)
+   ================================================================================== */
+
+@media screen and (min-width: 300px) and (max-width: 700px) {
+    
+    /* ==================== Navigation - Mobile ==================== */
+    
+    .navbar {
+        padding: 16px;
+        box-shadow: none;
+    }
+
+    /* Smaller brand logo for mobile screens */
+    .navbar h1 {
+        font-size: 2em;
+    }
+
+    /* Hide navigation links completely on mobile (hamburger menu not implemented) */
+    .nav-links {
+        display: none;
+    }
+
+    
+    /* ==================== Typography - Mobile ==================== */
+    
+    /* Reduced heading size for better mobile readability */
+    h1 {
+        font-size: 2em;
+    }
+
+    
+    /* ==================== Grid Layout - Mobile ==================== */
+    
+    .main_content {
+        padding: 16px 0;
+        grid-template-areas:
+            "hero hero"
+            "card1 card1"
+            "card2 card2"
+            "showcase1 showcase1"
+            "showcase2 showcase2"
+            "showcase3 showcase3";
+        gap: 48px;
+    }
+
+    
+    /* ==================== Simplified Styling - Mobile ==================== */
+    
+
+    .featured,
+    .movie_content,
+    .films {
+        box-shadow: none;
+        border-width: 2px;
+    }
+
+
+    /* ==================== Featured Movie - Mobile ==================== */
+
+    /* Stack featured movie details vertically */
+    .details {
+        flex-direction: column;     
+    }
+
+    /* Full width elements for better mobile touch targets */
+    .movie_info,
+    .cta_button {
+        width: 100%;
+    }
+
+    
+    /* ==================== Films - Mobile ==================== */
+    
+    .films {
+        flex-direction: column;
+    }
+
+    /* Full width showcase images with border on bottom instead of right */
+    .films img {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #231651;
+    }
+
+    /* Full width showcase content for mobile */
+    .film_details {
+        width: 100%;
+    }
+}
